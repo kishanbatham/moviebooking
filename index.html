@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+     <title>INOX Movie Develop by Kishan Batham</title>
+    <style type="text/css" media="screen">
+        html,*{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body{
+            width:100%;
+            height: 100vh;
+            padding: 10px;
+        }
+        .content-section{
+            padding: 10px;
+            text-align: center;
+            width:100%;
+            height:570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+          .content-section .title{
+                font-size: 35px;
+                font-weight: bold;
+                
+
+            }
+          .content-section .booking-button{
+                background-color: darkblue;
+                color:whitesmoke;
+                font-size: 20px;
+                padding: 5px;
+                width:200px;
+                border-radius: 5px;
+                margin-top: 20px;
+                font-weight: bold;
+                border:none;
+            }
+            .content-section .booking-button:hover{
+                cursor: pointer;
+                background-color: green;
+
+            }
+            .footer{
+                background-color: darkblue;
+                color:whitesmoke;
+                width:100%;
+                padding: 20px;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .footer p br{
+                font-style: italic;
+            }
+        @media(max-width:600px){
+            body{
+                width:100%;
+                height: 100vh;
+                padding:10px;
+            }
+            .content-section{
+                padding: 10px;
+                text-align: center;
+                width:100%;
+                height:660px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            .content-section .title{
+                font-size: 35px;
+                font-weight: bold;
+                
+
+            }
+            .content-section .booking-button{
+                background-color: darkblue;
+                color:whitesmoke;
+                font-size: 20px;
+                padding: 5px;
+                width:200px;
+                border-radius: 5px;
+                margin-top: 20px;
+                font-weight: bold;
+                border:none;
+            }
+            .content-section .booking-button:hover{
+                cursor: pointer;
+                background-color: green;
+
+            }
+            .footer{
+                background-color: darkblue;
+                color:whitesmoke;
+                width:100%;
+                padding: 20px;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .footer p br{
+                font-style: italic;
+            }
+
+            .details-container{
+                padding: 10px;
+                width:100%;
+                height:660px;
+            }
+            .details-container h3{
+                text-align: center;
+                color:darkblue;
+                font-weight: bold;
+                padding: 5px;
+                margin-top: 20px;
+                margin-bottom: 10px;
+                border-bottom: 1px solid darkblue;
+            }
+            .details-container h4{
+                text-align: center;
+                margin-top: 3px;
+                margin-bottom: 20px;
+                font-style: italic;
+            }
+            .details-container dl{
+                margin-top: 20px;
+            }
+            dl dt{
+                margin-top: 20px;
+            }
+            dl dd{
+                margin-top: 20px;
+            }
+
+            .button-container{
+                display: flex;
+                flex-direction: column;
+                margin-top: 20px;
+            }
+            .button-container button{
+                margin-top: 15px;
+
+            }
+          
+        
+        }
+    </style>
+    <style type="text/css" media="print">
+        .button-container{
+            display: none;
+        }
+
+        .details-container{
+            margin-top: 120px;
+            border-top:2px dotted black ;
+            padding: 10px;
+            padding-top: 20px;
+        }
+        .details-container h3,h4{
+            text-align: center;
+        }
+        .movie-list{
+            margin-top: 30px;
+            margin-bottom:5px;
+        }
+        .footer{
+            text-align:right;
+            margin-top: 10px;
+            padding: 10px;
+            border-bottom:2px dotted black ;
+        }
+      
+    </style>
+
+    <script type="text/javascript">
+        function bookTicket()
+        {   document.getElementById("contentSection").style.display = "none";
+            document.getElementById("detailsContainer").style.display = "block";
+
+            moviename = document.getElementById("lstMovie").value;
+            movietime = document.getElementById("lstTime").value;
+            movielocation = document.getElementById("lstLocation").value;
+            movieseats = document.getElementById("lstSeats").value;
+            moviedate = document.getElementById("lstDate").value;
+
+            if(moviename == "Select Movie")
+            {
+                document.getElementById("lblMovie").innerHTML = "Please Select Movie !";
+                document.getElementById("lblMovie").style.color = "red";
+            }
+            else
+            {
+                document.getElementById("lblMovie").innerHTML = document.getElementById("lstMovie").value;
+                document.getElementById("lblMovie").style.color = "black";
+            }
+             
+              if(moviedate == "Select Date")
+            {
+                document.getElementById("lblDate").innerHTML = "Please Select Date !";
+                document.getElementById("lblDate").style.color = "red"
+            }
+            else
+            {
+                document.getElementById("lblDate").innerHTML = document.getElementById("lstDate").value;
+                document.getElementById("lblDate").style.color = "black";
+            }
+
+        
+
+               if(movietime == "Select Time")
+            {
+                document.getElementById("lblTime").innerHTML = "Please Select Time !";
+                document.getElementById("lblTime").style.color = "red"
+            }
+            else
+            {
+                document.getElementById("lblTime").innerHTML = document.getElementById("lstTime").value;
+                document.getElementById("lblTime").style.color = "black";
+            }
+
+            if(movielocation == "Select Your Location")
+            {
+                document.getElementById("lblLocation").innerHTML = "Please Select Your Location !";
+                document.getElementById("lblLocation").style.color = "red"
+            }
+            else
+            {
+                document.getElementById("lblLocation").innerHTML = document.getElementById("lstLocation").value;
+                document.getElementById("lblLocation").style.color = "black";
+            }
+
+            if(movieseats == "Select Your Seats")
+            {
+                document.getElementById("lblSeats").innerHTML = "Please Select No of Seats !";
+                document.getElementById("lblSeats").style.color = "red"
+            }
+            else
+            {
+                document.getElementById("lblSeats").innerHTML = document.getElementById("lstSeats").value;
+                document.getElementById("lblSeats").style.color = "black";
+            }
+
+        }
+        function updateBooking()
+        {
+            document.getElementById("bookTicket").innerHTML = "Update";
+            document.getElementById("bookingTitle").innerHTML = "Update Details";
+            document.getElementById("bookTicket").className = "btn btn-danger w-100 mt-3 fw-bold";
+        }
+
+    </script>
+</head>
+<body class="container-fluid">
+    <div class="content-section" id="contentSection">
+        <div class="title">Book Your Movie</div>
+        <button type="button" class="booking-button" data-bs-toggle="modal" data-bs-target="#booking">Book Ticket</button>     
+    </div>
+
+    <div class="details-container" id="detailsContainer" style="display: none;">
+        <h3>WELCOME <span class="bi bi-film"></span> INOX <span class="bi bi-film"></span> CINEMAS</h3>
+        <h4>Thanks For Visit</h4>
+        <dl class="row movie-list">
+            <dt class="col-4">Movie Name</dt>
+            <dd class="col-8" id="lblMovie"></dd>
+
+            <dt class="col-4">Date</dt>
+            <dd class="col-8" id="lblDate"></dd>
+
+            <dt class="col-4">Time</dt>
+            <dd class="col-8" id="lblTime"></dd>
+
+            <dt class="col-4">Location</dt>
+            <dd class="col-8" id="lblLocation"></dd>
+
+            <dt class="col-4">Seats</dt>
+            <dd class="col-8" id="lblSeats"></dd>
+        </dl>
+        <div class="button-container">
+            <button class="bi bi-printer btn btn-info" onclick="window.print()">Print Ticket</button>
+            <button class="bi bi-pen-fill btn btn-warning" data-bs-target="#booking" data-bs-toggle="modal" onclick="updateBooking()">Edit</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Develop By <b><i>Kishan Batham</i></b></p>
+    </div>
+
+    <div class="modal fade" id="booking">
+        <div class="modal-dialog modal-fullscreen" >
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="bookingTitle">Ticket Booking</h3>
+                    <button class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    
+                        <div class="form-label mt-3 fw-bold">
+                            <label for="">Movie</label>
+                            <div class="mt-1">
+                                <select class="form-select" id="lstMovie" required>
+                                    <option>Select Movie</option>
+                                    <option>ANIMAL</option>
+                                    <option>SALAAR</option>
+                                    <option>ADIPURUSH</option>
+                                    <option>PARAM SUNDARI 2025</option>
+                                    <option>MISSION MAJNU 2023</option>
+                                    <option>PATHAN 2023</option>
+                                    <option>LOST 2022</option>
+                                </select>
+                            </div>
+                        </div>
+
+                         <div class="form-label mt-3 fw-bold">
+                            <label for="">Date</label>
+                            <div class="mt-1">
+                                <select class="form-select" id="lstDate">
+                                    <option>Select Date</option>
+                                    <option>Today</option>
+                                    <option>Tomorrow</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-label mt-3 fw-bold">
+                            <label for="">Time</label>
+                            <div class="mt-1">
+                                <select class="form-select" id="lstTime">
+                                    <option>Select Time</option>
+                                    <option>9:00 AM to 12:00 PM</option>
+                                    <option>3:00 PM to 6:00 PM</option>
+                                    <option>9:00 PM to 12:00 AM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                         <div class="form-label mt-3 fw-bold">
+                            <label for="">Location</label>
+                            <div class="mt-1">
+                                <select class="form-select" id="lstLocation">
+                                    <option>Select Your Location</option>
+                                    <option>Silver Shine Complex Farrukhabad</option>
+                                    <option>Krishna Palace Cinema Farrukhabad</option>
+                                    <option>PVR Deep Cinema Kanpur</option>
+                                    <option>PVR Cinemax South X Kanpur</option>
+                                    <option>Wave Cinemas Lucknow</option>
+                                    <option>INOX RiverSide Mall Gomti Nagar</option>
+
+                                </select>
+                            </div>
+                        </div>
+
+                         <div class="form-label mt-3 fw-bold">
+                            <label for="">Seats</label>
+                            <div class="mt-1">
+                                <select class="form-select" id="lstSeats">
+                                    <option>Select Your Seats</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-primary w-100 mt-3 p-2" data-bs-dismiss="modal" onclick="bookTicket()" id="bookTicket">Book</button>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+</script>
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+
+</body>
+</html>
